@@ -16,27 +16,24 @@ values/constitution layer**. This plugin adds one.
 
 ## Install
 
-Two paths work **today** (both verified). The registry one-liner is **not yet
-published** — see the note below; don't rely on it until the repo resolves.
+The standalone repo is **published** at
+[`Creed-Space/hermes-creedspace`](https://github.com/Creed-Space/hermes-creedspace)
+(Apache-2.0), so these resolve (a clean `git clone` + `pip install` is verified):
 
 ```bash
-# 1. Directory plugin (no packaging). From a clone of this repo:
-cp -r integrations/hermes/creedspace ~/.hermes/plugins/creedspace
-hermes plugins enable creedspace
+# 1. From the published repo (registry one-liner):
+hermes plugins install creed-space/hermes-creedspace --enable
 
-# 2. pip install (entry-point discovery), from a clone of this repo:
-pip install ./integrations/hermes/creedspace
+# 2. From the published repo via pip (entry-point discovery):
+pip install git+https://github.com/Creed-Space/hermes-creedspace.git
 hermes plugins enable creedspace
 ```
 
-> **Registry / PyPI install — coming, not yet live.** Once the standalone
-> `Creed-Space/hermes-creedspace` repo and the `creedspace-hermes` PyPI package are
-> published, these will resolve:
-> ```bash
-> hermes plugins install creed-space/hermes-creedspace --enable   # NOT YET PUBLISHED
-> pip install creedspace-hermes                                   # NOT YET PUBLISHED
-> ```
-> Until then, use one of the two verified paths above.
+Also works from a clone of this repo (`pip install .`, or copy the dir into
+`~/.hermes/plugins/creedspace/`).
+
+> **PyPI (`pip install creedspace-hermes`) is not yet published** — use the GitHub
+> install above until it lands.
 
 ## Configure (environment variables)
 
