@@ -32,8 +32,7 @@ hermes plugins enable creedspace
 Also works from a clone of this repo (`pip install .`, or copy the dir into
 `~/.hermes/plugins/creedspace/`).
 
-> **PyPI (`pip install creedspace-hermes`) is not yet published** — use the GitHub
-> install above until it lands.
+Also on **PyPI**: `pip install creedspace-hermes` (verified from a clean venv).
 
 ## Configure (environment variables)
 
