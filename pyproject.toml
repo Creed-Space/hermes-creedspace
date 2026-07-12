@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creedspace-hermes"
+version = "0.1.0"
+description = "Creed Space constitutional values layer for Hermes Agent: per-turn constitution injection + an optional PDP tool gate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Creed Space" }]
+keywords = ["hermes-agent", "openclaw", "ai-safety", "constitutional-ai", "agent-guardrails", "pdp"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+]
+# Deliberately dependency-free: the plugin uses only the standard library so it
+# adds nothing to a Hermes install and cannot drag in a supply-chain risk.
+dependencies = []
+
+[project.urls]
+Homepage = "https://creed.space"
+Source = "https://github.com/Creed-Space/hermes-creedspace"
+
+# Hermes discovers pip-installed plugins via this entry-point group; the target is
+# the plugin's register(ctx). Works alongside the directory-plugin install path
+# (copy this dir to ~/.hermes/plugins/creedspace/).
+[project.entry-points."hermes_agent.plugins"]
+creedspace = "creedspace:register"
+
+[tool.setuptools]
+# This directory *is* the `creedspace` package (monorepo location
+# integrations/hermes/creedspace/; also the root of the standalone
+# Creed-Space/hermes-creedspace repo once extracted).
+packages = ["creedspace"]
+package-dir = { "creedspace" = "." }
+
+[tool.setuptools.package-data]
+# Ship the manifest and the bundled default constitution with the wheel.
+creedspace = ["plugin.yaml", "constitutions/*.md"]
+
+[tool.setuptools.exclude-package-data]
+creedspace = ["tests/*", "__pycache__/*"]

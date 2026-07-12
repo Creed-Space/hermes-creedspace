@@ -1,0 +1,12 @@
+name: creedspace
+version: "0.1.0"
+description: >-
+  Creed Space constitutional values layer for Hermes. Injects an active Creed
+  constitution into each turn and (optionally) gates tool calls through a local
+  Creed PDP. Fills the gap Hermes leaves open: exec sandboxing without a values
+  layer. Opt in with `hermes plugins enable creedspace`; CREEDSPACE_* env vars
+  configure it (see README).
+author: Creed Space
+hooks:
+  - pre_llm_call
+  - on_session_start
