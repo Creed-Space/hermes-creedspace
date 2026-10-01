@@ -1,39 +1,30 @@
-# Releasing `creedspace-hermes`
+# `creedspace-hermes` release status
 
-**Maintainer-run.** Every step below needs a maintainer credential (a PyPI API token or
-write access to the Creed-Space GitHub org), so a release is run by a maintainer, not
-by automation.
+No protected public release workflow exists for this package. The repository
+therefore provides local build and verification only. Direct PyPI upload,
+repository creation, remote push, or visibility mutation is unsupported.
 
-One source tree publishes to two channels: this GitHub repo (for `hermes plugins
-install`) and PyPI (for `pip install`).
+Future publication requires a separately reviewed workflow that builds once
+from an exact commit on `main`, verifies the immutable wheel and source
+distribution, uses a dedicated protected environment with least privilege, and
+records registry and repository provenance.
 
-## 1. Pre-flight
+## Pre-flight
 
 - `pip install .` in a clean venv exposes the `hermes_agent.plugins` entry point and
   `creedspace.register`.
 - `python -m build` produces a clean sdist + wheel; `twine check` passes; the sdist ships
   `plugin.yaml`, the bundled constitution, and `LICENSE`.
 
-## 2. PyPI (`pip install creedspace-hermes`)
+## Local package verification
 
 ```bash
-python -m build                     # -> dist/creedspace_hermes-<version>{.tar.gz,-py3-none-any.whl}
+python -m build
 twine check dist/*
-twine upload dist/*                 # needs a PyPI API token
 ```
 
-## 3. GitHub (`hermes plugins install creed-space/hermes-creedspace`)
+## Activation evidence
 
-Push the release commit to `main` of `Creed-Space/hermes-creedspace` (org write
-required, 2FA on). The plugin lives at the repo root, so it resolves at the top level.
-
-Then confirm, each in a clean environment, that
-`hermes plugins install creed-space/hermes-creedspace --enable` and
-`pip install creedspace-hermes` both resolve.
-
-## Supply-chain notes
-
-Publish from a clean checkout; 2FA on PyPI and the GitHub org; reserve the package name
-before first release; sign the release (GitHub release + PyPI attestations) if the channel
-supports it. The package is dependency-free (stdlib only), which minimizes the attack
-surface an installer inherits.
+Do not mark the package or installer as shipped until exact package hashes,
+protected workflow and environment identities, public registry receipts, and a
+clean-install behavioral test have been recorded.
