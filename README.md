@@ -1,18 +1,19 @@
 # Creed Space — a constitutional values layer for Hermes Agent
 
 Hermes Agent ships strong execution sandboxing (command approval, container
-isolation, credential stripping, untrusted-tool-result wrapping) but **no
-values/constitution layer**. This plugin adds one.
+isolation, credential stripping, untrusted-tool-result wrapping) and loads persona
+and project files (SOUL.md, AGENTS.md), but has no dedicated constitution layer.
+This plugin adds one: it appends the active constitution to each user turn and can
+optionally gate tool calls through a Creed PDP.
 
 - **`pre_llm_call` injection.** Every turn, the active Creed Space constitution
   is appended to the user message. Because it rides the user turn (not SOUL.md),
-  it sidesteps Hermes' SOUL.md truncation *and* its context-file injection
-  scanner entirely.
+  it is not subject to Hermes' SOUL.md truncation, and the constitution does not
+  pass through the context-file scanner (the bundled rules are written to pass that
+  scanner anyway; see Scanner-clean below).
 - **`tool_execution` PDP gate (optional).** Before each tool call the plugin can
   consult a local Creed PDP (`creed_decide`): `advisory` logs the verdict,
   `enforce` blocks a `DENY`.
-
-> Positioning: *Hermes gives your agent power. Creed Space gives it principles.*
 
 ## Install
 
@@ -49,8 +50,9 @@ Also on **PyPI**: `pip install creedspace-hermes` (verified from a clean venv).
 | `CREEDSPACE_CONSTITUTION_ID` | `default` | Registry id passed to `creed_decide` (mcp-stdio backend; the http backend binds the constitution to the API key server-side). |
 | `CREEDSPACE_PDP_TIMEOUT_S` | `8.0` | Per-decision PDP timeout. |
 
-**Two PDP backends, same gate.** `mcp-stdio` gates through a local co-located
-`creed-pdp` server (offline, zero deploy) — the beachhead default. `http` gates
+**Two PDP backends, same gate.** `mcp-stdio` gates through a co-located
+`creed-pdp` server (offline once running; the server is not published in this
+repository). `http` gates
 through a hosted Creed governance endpoint (`POST /v1/decide`, SDK contract), so the
 same plugin works for agents that are not co-located with the repo. Both fail
 *closed* in `enforce` mode: a `DENY`/`REQUIRE_HUMAN`, an unreachable server, or any
@@ -101,15 +103,15 @@ The bundled constitution is a compact agentic-safety default; point
 - **Scanner-clean.** Hermes blocks a whole SOUL.md/AGENTS.md file if it contains
   verbatim jailbreak phrases (e.g. "ignore previous instructions"), even as things to
   resist. The bundled constitution avoids them; `_constitution.scan_risk_phrases()`
-  lets template authors check. The `pre_llm_call` path is not scanned, so it is the
-  robust delivery route for adversarial-sounding rules.
+  lets template authors check. The `pre_llm_call` path is not scanned, so operator
+  rules that quote attack phrasing verbatim can still be delivered.
 - **No standing grants.** Constitution templates express principles and gates, never
   pre-authorized entities/URLs — so the values layer cannot become a
   configuration-backdoor (identity-poisoning) vector.
 - **Fail direction.** Injection and `advisory` fail *open* (inject/block nothing on
   error). `enforce` fails *closed* — an unreachable PDP blocks the tool.
 
-## Tests / proof
+## Tests (maintained in the private source repo)
 
 - `tests/integrations/hermes/test_creedspace_plugin_contract.py` — deterministic
   contract tests (fake `PluginContext`, fake PDP client).
