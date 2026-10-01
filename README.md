@@ -10,7 +10,8 @@ optionally gate tool calls through a Creed PDP.
   is appended to the user message. Because it rides the user turn (not SOUL.md),
   it is not subject to Hermes' SOUL.md truncation, and the constitution does not
   pass through the context-file scanner (the bundled rules are written to pass that
-  scanner anyway; see Scanner-clean below).
+  scanner anyway; see Scanner-clean below). Because nothing scans that path, treat
+  your constitution file as trusted input and protect it accordingly.
 - **`tool_execution` PDP gate (optional).** Before each tool call the plugin can
   consult a local Creed PDP (`creed_decide`): `advisory` logs the verdict,
   `enforce` blocks a `DENY`.
