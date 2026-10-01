@@ -1,12 +1,14 @@
 """Creed Space — constitutional values layer for Hermes Agent.
 
-A standalone Hermes plugin. Hermes ships strong execution sandboxing but no
-values/constitution layer; this plugin adds one:
+A standalone Hermes plugin. Hermes ships strong execution sandboxing and loads
+persona and project files (SOUL.md, AGENTS.md), but has no dedicated
+constitution layer; this plugin adds one:
 
 1. ``pre_llm_call`` injects an active Creed Space constitution into every turn
    (full on the first turn of a session, a compact reminder thereafter). It is
-   appended to the user message, so it sidesteps Hermes' SOUL.md truncation and
-   injection scanner entirely.
+   appended to the user message, so it is not subject to Hermes' SOUL.md
+   truncation and does not pass through the context-file scanner (the bundled
+   rules are written to pass that scanner anyway).
 2. A ``tool_execution`` middleware optionally consults a local Creed PDP before
    each tool call — ``advisory`` (log the verdict) or ``enforce`` (block DENY).
 
